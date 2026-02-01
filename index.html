@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> 
+    <link rel="stylesheet" href="styles.css">
+    <title>Universidad del Caribe</title>
+</head>
+
+<body>
+
+<header>
+    <img src="https://www.unicaribe.mx/static/img/logo.png" alt="Logo Universidad del Caribe">
+    <h1>Carrera: Ingeniería en Datos</h1>
+    <p>Página creada con HTML, CSS y JavaScript</p>
+</header>
+
+<section>
+    <h2>Materia</h2>
+    <p>Programación Web</p>
+</section>
+
+<section id="temario">
+    <h2>Parciales y temas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parcial</th>
+                <th>Temas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Parcial 1</td>
+                <td>Introducción a la programación web</td>
+            </tr>
+            <tr>
+                <td>Parcial 2</td>
+                <td>Introducción a CGI</td>
+            </tr>
+            <tr>
+                <td>Parcial 3</td>
+                <td>Gestión de formularios web</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="alumnos">
+    <h2>Alumnos de la materia</h2>
+    <ul>
+        <li>Pedro López</li>
+        <li>Amalia Hernández</li>
+        <li>Valeria Torres</li>
+        <li>Miguel Cantú</li>
+    </ul>
+</section>
+
+<h1>Registro al Curso de Programación Web</h1>
+
+<form onsubmit="return validarFormulario()">
+
+    <label>Nombre completo:</label>
+    <input type="text" id="nombre">
+
+    <label>Edad:</label>
+    <input type="number" id="edad">
+
+    <label>Fecha de nacimiento:</label>
+    <input type="date" id="fecha">
+
+    <label>Correo electrónico:</label>
+    <input type="email" id="correo">
+
+    <label>Contraseña:</label>
+    <input type="password" id="password">
+
+    <label>Lenguaje de programación:</label>
+    <select id="lenguaje">
+        <option value="">Selecciona uno</option>
+        <option>Python</option>
+        <option>Java</option>
+        <option>JavaScript</option>
+        <option>C++</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<footer>
+    <p>Alumna: Susana Alejandra Rivera Carrillo</p>
+    <p>
+        <a href="https://www.unicaribe.mx" target="_blank">
+            Link a Página oficial de la Universidad
+        </a>
+    </p>
+</footer>
+
+<script>
+function validarFormulario() {
+
+    let nombre = document.getElementById("nombre").value.trim();
+    let edad = parseInt(document.getElementById("edad").value);
+    let fecha = document.getElementById("fecha").value;
+    let correo = document.getElementById("correo").value;
+    let password = document.getElementById("password").value;
+    let lenguaje = document.getElementById("lenguaje").value;
+
+    if (nombre === "") {
+        alert("Falta capturar el nombre");
+        return false;
+    }
+    
+    if (fecha === "") {
+        alert("Falta capturar la fecha de nacimiento");
+        return false;
+    }
+    
+    let fechaNacimiento = new Date(fecha);
+    let hoy = new Date();
+
+    if (fechaNacimiento >= hoy) {
+        alert("La fecha de nacimiento no es válida");
+        return false;
+    }
+
+    let edadReal = hoy.getFullYear() - fechaNacimiento.getFullYear();
+    let mes = hoy.getMonth() - fechaNacimiento.getMonth();
+
+    if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
+        edadReal--;
+    }
+
+    if (isNaN(edad) || edad < 18 || edad > 60) {
+        alert("La edad debe estar entre 18 y 60 años");
+        return false;
+    }
+
+    if (edad !== edadReal) {
+        alert("La edad no coincide con la fecha de nacimiento");
+        return false;
+    }
+
+    if (correo === "" || !correo.includes("@")) {
+        alert("Correo electrónico inválido");
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres");
+        return false;
+    }
+
+    if (lenguaje === "") {
+        alert("Selecciona un lenguaje de programación");
+        return false;
+    }
+
+    alert("Todo bien, registro enviado");
+    return true;
+}
+</script>
+
+</body>
+</html>
